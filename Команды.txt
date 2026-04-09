@@ -1,0 +1,18 @@
+# Репозиторий: https://github.com/Top3rCORE/TorrentBlocker
+
+cd путь\к\ТоррентБлокерВПС
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/Top3rCORE/TorrentBlocker.git
+git push -u origin main
+
+# --- Установка на VPS одной командой ---
+# curl -fsSL https://raw.githubusercontent.com/Top3rCORE/TorrentBlocker/main/install.sh | sudo bash -s -- https://github.com/Top3rCORE/TorrentBlocker.git
+
+# go install github.com/Top3rCORE/TorrentBlocker@latest
+
+# --- Запуск ---
+# screen -S torrent
+# sudo torrent-blocker --log /var/log/remnanode/access.log --tag TORRENT 2>&1 | tee /var/log/torrent-blocker.log
