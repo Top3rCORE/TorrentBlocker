@@ -1,0 +1,7 @@
+# Настройки сервиса torrent-blocker (правьте и делайте: systemctl restart torrent-blocker)
+
+# Путь к access.log Remna/Xray
+LOG_FILE=/var/log/remnanode/access.log
+
+# Тег в логе (маршрут с этим outboundTag)
+TAG=TORRENT

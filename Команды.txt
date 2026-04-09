@@ -13,6 +13,11 @@ git push -u origin main
 
 # go install github.com/Top3rCORE/TorrentBlocker@latest
 
-# --- Запуск ---
-# screen -S torrent
-# sudo torrent-blocker --log /var/log/remnanode/access.log --tag TORRENT 2>&1 | tee /var/log/torrent-blocker.log
+# --- После установки через install.sh: systemd (автозапуск + старт сразу) ---
+# Лог и тег: /etc/default/torrent-blocker
+# systemctl status torrent-blocker
+# systemctl restart torrent-blocker
+# journalctl -u torrent-blocker -f
+
+# Ручной запуск без systemd (если нужно):
+# sudo torrent-blocker --log /var/log/remnanode/access.log --tag TORRENT

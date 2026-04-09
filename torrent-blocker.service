@@ -1,0 +1,16 @@
+[Unit]
+Description=Block BitTorrent traffic (iptables DPI + optional Xray log bans)
+Documentation=https://github.com/Top3rCORE/TorrentBlocker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/torrent-blocker
+ExecStart=/bin/sh -c 'exec __BINARY__ --log "${LOG_FILE}" --tag "${TAG}"'
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

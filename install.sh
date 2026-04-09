@@ -51,4 +51,26 @@ git clone --depth 1 "$REPO_URL" "$TMP/src"
 cd "$TMP/src"
 go build -trimpath -ldflags="-s -w" -o "$NAME" .
 install -m 0755 "$NAME" "$INSTALL_DIR/$NAME"
-echo "Готово: $INSTALL_DIR/$NAME"
+echo "Бинарник: $INSTALL_DIR/$NAME"
+
+BIN_PATH="$INSTALL_DIR/$NAME"
+if command -v systemctl >/dev/null 2>&1; then
+	if [[ -f torrent-blocker.service ]]; then
+		sed "s|__BINARY__|$BIN_PATH|g" torrent-blocker.service >/etc/systemd/system/torrent-blocker.service
+		if [[ ! -f /etc/default/torrent-blocker ]]; then
+			install -m 0644 torrent-blocker.default /etc/default/torrent-blocker
+			echo "Создан /etc/default/torrent-blocker (при необходимости поправьте LOG_FILE и TAG)"
+		else
+			echo "Оставлен существующий /etc/default/torrent-blocker"
+		fi
+		systemctl daemon-reload
+		systemctl enable torrent-blocker.service
+		systemctl restart torrent-blocker.service
+		echo "Сервис torrent-blocker включён (автозапуск при загрузке) и запущен."
+		systemctl --no-pager -l status torrent-blocker.service || true
+	else
+		echo "В репозитории нет torrent-blocker.service — systemd не настроен." >&2
+	fi
+else
+	echo "systemctl не найден — сервис не установлен. Запускайте вручную: $BIN_PATH ..." >&2
+fi
